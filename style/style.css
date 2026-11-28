@@ -1,7 +1,7 @@
 @layer base, components, utils;
 
-@import "../common/design-system.css" layer(base);
-@import "../common/design-system-utils.css" layer(utils);
+@import "../vendor/design-system.css" layer(base);
+@import "../vendor/design-system-utils.css" layer(utils);
 
 @layer components {
   /* Application styles */

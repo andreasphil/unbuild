@@ -30,7 +30,7 @@ To run the project, serve the folder with any static file server, since JavaScri
 | `public/`                    | Keep static assets such as favicons and images here.                                                                                                                                                 |
 | `scripts/`                   | For application scripts. `index.html` imports `app.js`, which is the entrypoint for the application.                                                                                                 |
 | `style/`                     | For stylesheets. `index.html` imports `style.css`, which is the entrypoint for the application.                                                                                                      |
-| `common/`                    | If you want to keep dependencies locally rather than serving them from a CDN, put them here.                                                                                                         |
+| `vendor/`                    | If you want to keep dependencies locally rather than serving them from a CDN, put them here.                                                                                                         |
 | `index.html`                 | Entrypoint to the SPA. Use the [import map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#importing_modules_using_import_maps) to declare external dependencies and aliases. |
 | `manifest.json`              | PWA manifest                                                                                                                                                                                         |
 | `tsconfig.json`              | Enables minimal editor support such as aliases and automatic type checking.                                                                                                                          |
@@ -51,7 +51,7 @@ Luckily, there are a few tricks to improve this experience:
 
 - **Editor:** I recommend [Zed](https://zed.dev), because it includes linting and formatting out of the box. If you use the `html` helper from [lib.js](./scripts/lib.js), Zed provides highlighting for templates. I also prefer the [oxc](https://github.com/oxc-project/oxc-zed) extension to the default formatter and linter.
 
-- **Dependencies:** The most convenient way to use external dependencies is to link them in the import map in `index.html` from a CDN such as [esm.sh](https://esm.sh). This gives you access to virtually any Node module as well as code hosted on GitHub. Alternatively, drop them in `common/` if they're simple and don't change often.
+- **Dependencies:** The most convenient way to use external dependencies is to link them in the import map in `index.html` from a CDN such as [esm.sh](https://esm.sh). This gives you access to virtually any Node module as well as code hosted on GitHub. Alternatively, drop them in `vendor/` if they're simple and don't change often.
 
 - **Aliases:** You can simplify local imports by mapping certain paths to aliases in the import map. Remember to also add the `paths` compiler option in `tsconfig.json` to get autocompletions in your editor.
 
@@ -74,11 +74,11 @@ pnpm init --bare
 # Install dev dependencies
 pnpm install -D vite typescript
 
-# Install project dependencies, for example the defaults otherwise vendored in common/
+# Install project dependencies, for example the defaults otherwise kept in vendor/
 pnpm install vue github:andreasphil/design-system
 ```
 
-Replace all imports from `common/` with the package name. Remove the `public` prefix from all references to assets in `public/` (Vite serves these from `/`). Now you should be good to go:
+Replace all imports from `vendor/` with the package name. Remove the `public` prefix from all references to assets in `public/` (Vite serves these from `/`). Now you should be good to go:
 
 ```bash
 # Run the Vite dev server
@@ -112,6 +112,6 @@ Deployment should work out of the box when you link the repository to a project 
 
 ## Credits
 
-- Open source packages in [common](./common)
+- Open source packages in [vendor](./vendor)
 
 Thanks 🙏

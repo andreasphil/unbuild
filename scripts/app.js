@@ -1,4 +1,4 @@
-import { createApp, defineComponent, ref } from "../common/vue.esm-browser.prod.js";
+import { createApp, defineComponent, ref } from "../vendor/vue.esm-browser.prod.js";
 import { html } from "./lib.js";
 
 const App = defineComponent({
