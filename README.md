@@ -75,7 +75,7 @@ pnpm init --bare
 pnpm install -D vite typescript
 
 # Install project dependencies, for example the defaults otherwise vendored in common/
-pnpm install vue htm github:andreasphil/design-system
+pnpm install vue github:andreasphil/design-system
 ```
 
 Replace all imports from `common/` with the package name. Remove the `public` prefix from all references to assets in `public/` (Vite serves these from `/`). Now you should be good to go:
@@ -96,7 +96,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      vue: "vue/dist/vue.runtime.esm-browser.prod.js",
+      vue: "vue/dist/vue.esm-browser.prod.js",
     },
   },
 });

@@ -1,6 +1,3 @@
-import htm from "../common/htm.js";
-import { h } from "../common/vue.esm-browser.prod.js";
-
 // Utils --------------------------------------------------
 
 /**
@@ -10,11 +7,11 @@ import { h } from "../common/vue.esm-browser.prod.js";
  */
 const tag = (strings, ...values) => String.raw({ raw: strings }, ...values);
 
-// Choose one of the html helpers below (either the tag alias when using Vue
-// templates, or the htm binding when using JSX)
-//
-// export const html = tag;
-export const html = htm.bind(h);
+/**
+ * Helper for HTML template strings. The tag does nothing, but using it will allow syntax
+ * highlighting and formatting if your editor supports it.
+ */
+export const html = tag;
 
 /**
  * Simple heuristic for detecting if an app is running in development (a.k.a served from localhost)
